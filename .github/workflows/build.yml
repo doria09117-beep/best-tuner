@@ -18,13 +18,16 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
           flutter-version: '3.50.3'
           cache: true
-          
+
       - name: Clean project
         run: flutter clean
 
@@ -35,11 +38,15 @@ jobs:
         run: |
           sed -i 's/compileSdk = flutter.compileSdkVersion/compileSdk = 37/g' android/app/build.gradle.kts
           sed -i 's/compileSdk = 36/compileSdk = 37/g' android/app/build.gradle.kts
+          sed -i 's/compileSdkVersion 36/compileSdkVersion 37/g' android/app/build.gradle 2>/dev/null || true
 
       - name: Install Android SDK 37
         run: |
-          yes | sdkmanager "platforms;android-37.0" "build-tools;37.0.0"
-      
+          for pkg in "platforms;android-37" "platforms;android-37.1" "platforms;android-37.0" "build-tools;37.0.0"; do
+            yes | sdkmanager --channel=3 "$pkg" || true
+          done
+          yes | sdkmanager --licenses || true
+
       - name: Get dependencies
         run: flutter pub get
 
