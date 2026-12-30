@@ -1,0 +1,15 @@
+name: my_tuner
+description: A multi-instrument tuner for guitar, bass, ukulele and custom tunings.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  pitch_kit: ^0.0.3
+
+flutter:
+  uses-material-design: true
